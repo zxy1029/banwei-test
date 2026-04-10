@@ -1,0 +1,810 @@
+/* 漫画风格CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #FFFEF0;
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+    min-height: 100vh;
+    color: #333;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: block;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 标题区 */
+.header-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+
+.title-decoration {
+    margin-bottom: 15px;
+}
+
+.deco-star {
+    font-size: 24px;
+    color: #FFD93D;
+    text-shadow: 2px 2px 0 #000;
+    margin: 0 5px;
+}
+
+.main-title-box {
+    background: white;
+    border: 5px solid #000;
+    box-shadow: 8px 8px 0 #FF6B6B;
+    border-radius: 16px;
+    padding: 25px 20px;
+    margin-bottom: 20px;
+    transform: rotate(-1deg);
+}
+
+.comic-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #000;
+    text-shadow: 3px 3px 0 #FFD93D;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.comic-subtitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #FF6B6B;
+    letter-spacing: 2px;
+}
+
+.emoji-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.big-emoji {
+    font-size: 48px;
+    filter: drop-shadow(3px 3px 0 #000);
+}
+
+/* 警告框 */
+.comic-warning {
+    background: #FFD93D;
+    border: 5px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    transform: rotate(1deg);
+}
+
+.warning-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.warning-icon {
+    font-size: 24px;
+}
+
+.warning-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #000;
+    text-shadow: 1px 1px 0 white;
+}
+
+.warning-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* 卡片 */
+.comic-card {
+    background: white;
+    border: 4px solid #000;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.card-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.comic-tag {
+    display: inline-block;
+    background: #4D96FF;
+    color: white;
+    border: 3px solid #000;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 900;
+    box-shadow: 4px 4px 0 #000;
+    transform: rotate(-2deg);
+}
+
+.comic-tag-red {
+    background: #FF6B6B;
+}
+
+.comic-tag-blue {
+    background: #4D96FF;
+}
+
+.comic-tag-yellow {
+    background: #FFD93D;
+    color: #000;
+}
+
+.comic-tag-green {
+    background: #6BCB77;
+    color: #000;
+}
+
+/* 规则列表 */
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    background: #F8F8F8;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.rule-num {
+    width: 28px;
+    height: 28px;
+    background: #FF6B6B;
+    color: white;
+    border: 2px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.rule-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 等级网格 */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.level-box {
+    background: white;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.level-box:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+.level-box-1 { background: #F6FFED; border-color: #52C41A; }
+.level-box-2 { background: #F6FFED; border-color: #95DE64; }
+.level-box-3 { background: #FFFBE6; border-color: #FAAD14; }
+.level-box-4 { background: #FFF2E8; border-color: #FF7A45; }
+.level-box-5 { background: #FFF1F0; border-color: #FF4D4F; }
+.level-box-6 { background: #F9F0FF; border-color: #722ED1; }
+
+.level-emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.level-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    color: #000;
+    margin-bottom: 4px;
+}
+
+.level-desc {
+    display: block;
+    font-size: 10px;
+    color: #666;
+}
+
+/* 按钮 */
+.button-section {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.comic-btn {
+    background: #FF6B6B;
+    color: white;
+    border: 5px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    border-radius: 50px;
+    padding: 18px 45px;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.comic-btn:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.comic-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 3px 3px 0 #000;
+}
+
+.comic-btn-blue {
+    background: #4D96FF;
+}
+
+.comic-btn-yellow {
+    background: #FFD93D;
+    color: #000;
+}
+
+.btn-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+/* 统计 */
+.stats-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.stats-text {
+    font-size: 14px;
+    color: #666;
+    font-weight: 600;
+}
+
+.stats-num {
+    color: #FF6B6B;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* 底部 */
+.footer-box {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.comic-line {
+    height: 5px;
+    background: #000;
+    margin: 12px 25px;
+    border-radius: 3px;
+}
+
+.comic-line-dashed {
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #000, #000 8px, transparent 8px, transparent 16px);
+    margin: 12px 40px;
+}
+
+.slogan-text {
+    margin: 10px 0;
+}
+
+.comic-text-bold {
+    font-size: 18px;
+    font-weight: 900;
+    color: #000;
+    text-shadow: 1px 1px 0 #FFD93D;
+}
+
+.comic-text-shout {
+    font-size: 24px;
+    font-weight: 900;
+    color: #FF6B6B;
+    text-shadow: 2px 2px 0 #000, -1px -1px 0 #FFD93D;
+}
+
+.footer-note {
+    font-size: 13px;
+    color: #999;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* ===== 测试页 ===== */
+.comic-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.back-box {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border: 4px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0 #000;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.back-box:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.back-text {
+    font-size: 24px;
+    font-weight: 900;
+    color: #000;
+}
+
+.progress-box {
+    flex: 1;
+    margin: 0 15px;
+}
+
+.progress-num {
+    display: block;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #000;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 0 #FFD93D;
+}
+
+.comic-progress {
+    height: 18px;
+    background: white;
+    border: 3px solid #000;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+}
+
+.comic-progress-fill {
+    height: 100%;
+    background: repeating-linear-gradient(45deg, #FF6B6B, #FF6B6B 8px, #FF8E8E 8px, #FF8E8E 16px);
+    border-right: 3px solid #000;
+    transition: width 0.3s ease;
+}
+
+.score-box {
+    width: 50px;
+    height: 50px;
+    background: #FFD93D;
+    border: 4px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0 #000;
+}
+
+.score-label {
+    font-size: 16px;
+    font-weight: 900;
+    color: #000;
+}
+
+.question-comic-card {
+    background: white;
+    border: 5px solid #000;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+    border-radius: 20px;
+    padding: 30px 25px;
+    margin-bottom: 25px;
+}
+
+.question-header {
+    margin-bottom: 20px;
+}
+
+.question-bubble {
+    background: #F0F7FF;
+    border: 4px solid #000;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.question-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 40px;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 14px solid #000;
+}
+
+.question-text {
+    font-size: 20px;
+    font-weight: 900;
+    color: #000;
+    line-height: 1.5;
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comic-option {
+    background: white;
+    border: 4px solid #000;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.comic-option:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+}
+
+.comic-option.selected {
+    background: #FFF5F5;
+    border-color: #FF6B6B;
+    box-shadow: 5px 5px 0 #FF6B6B;
+}
+
+.comic-option-key {
+    width: 32px;
+    height: 32px;
+    background: #000;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.comic-option.selected .comic-option-key {
+    background: #FF6B6B;
+}
+
+.comic-option-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.5;
+}
+
+.comic-option.selected .comic-option-text {
+    color: #FF6B6B;
+    font-weight: 700;
+}
+
+.hint-box {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ===== 结果页 ===== */
+.result-comic-card {
+    border: 6px solid #000;
+    box-shadow: 10px 10px 0 #000;
+    border-radius: 24px;
+    padding: 45px 30px 30px;
+    margin-bottom: 25px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.result-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: 4px solid white;
+}
+
+.badge-type {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.result-emoji-box {
+    margin: 30px 0 20px;
+}
+
+.result-big-emoji {
+    font-size: 80px;
+    filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.3));
+    display: block;
+}
+
+.result-name-box {
+    background: rgba(255,255,255,0.95);
+    border: 4px solid #000;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    transform: rotate(-1deg);
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+}
+
+.result-name {
+    font-size: 28px;
+    font-weight: 900;
+    color: #000;
+    display: block;
+}
+
+.concentration-comic-box {
+    background: rgba(0,0,0,0.2);
+    border: 4px solid white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.concentration-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.concentration-num {
+    display: block;
+    font-size: 56px;
+    font-weight: 900;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+}
+
+.result-tag-box {
+    background: white;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 12px 25px;
+    display: inline-block;
+    transform: rotate(1deg);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+}
+
+.result-tag-text {
+    font-size: 15px;
+    font-weight: 900;
+    color: #000;
+    font-style: italic;
+}
+
+.comic-detail-card {
+    background: white;
+    border: 5px solid #000;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+    border-radius: 20px;
+    padding: 30px 25px;
+    margin-bottom: 25px;
+}
+
+.detail-section {
+    margin-bottom: 30px;
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title-box {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.detail-bubble {
+    background: #F8F8F8;
+    border: 4px solid #000;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.detail-main {
+    font-size: 17px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.comic-line-short {
+    height: 4px;
+    background: #000;
+    margin: 15px 0;
+    border-radius: 2px;
+}
+
+.detail-highlight {
+    font-size: 15px;
+    font-weight: 600;
+    color: #FF6B6B;
+    line-height: 1.6;
+}
+
+.advice-box {
+    background: #FFFBE6;
+    border: 4px solid #FAAD14;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 5px 5px 0 rgba(250,173,20,0.2);
+}
+
+.advice-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.6;
+}
+
+.philosophy-section {
+    background: linear-gradient(135deg, #F6FFED 0%, #E6F7FF 100%);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 0 -5px;
+}
+
+.philosophy-box {
+    background: white;
+    border: 3px dashed #52C41A;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.philosophy-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #52C41A;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.comic-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.comic-footer {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.footer-bubble {
+    background: white;
+    border: 5px solid #000;
+    box-shadow: 6px 6px 0 #FF6B6B;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 18px;
+    transform: rotate(-1deg);
+}
+
+.footer-line {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.footer-shout {
+    font-size: 26px;
+    font-weight: 900;
+    color: #FF6B6B;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* 等级颜色 */
+.bg-level-1 { background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%); }
+.bg-level-2 { background: linear-gradient(135deg, #95DE64 0%, #B7EB8F 100%); }
+.bg-level-3 { background: linear-gradient(135deg, #FAAD14 0%, #FFC53D 100%); }
+.bg-level-4 { background: linear-gradient(135deg, #FF7A45 0%, #FF9C6E 100%); }
+.bg-level-5 { background: linear-gradient(135deg, #FF4D4F 0%, #FF7875 100%); }
+.bg-level-6 { background: linear-gradient(135deg, #722ED1 0%, #9254DE 100%); }
+
+/* 动画 */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.bounce {
+    animation: bounce 0.6s ease infinite;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .comic-title {
+        font-size: 28px;
+    }
+    
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .big-emoji {
+        font-size: 36px;
+    }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>班味浓度测试 - 当代牛马打工人终极版</title>
+    <meta name="description" content="测测你的班味浓度，看看你是哪种牛马？">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <!-- 漫画风格标题区 -->
+            <div class="header-section">
+                <div class="title-decoration">
+                    <span class="deco-star">★</span>
+                    <span class="deco-star">★</span>
+                    <span class="deco-star">★</span>
+                </div>
+                
+                <div class="main-title-box">
+                    <h1 class="comic-title">班味浓度测试</h1>
+                    <p class="comic-subtitle">当代牛马打工人终极版</p>
+                </div>
+                
+                <div class="emoji-row">
+                    <span class="big-emoji">🐮</span>
+                    <span class="big-emoji">💼</span>
+                    <span class="big-emoji">😫</span>
+                    <span class="big-emoji">🐴</span>
+                </div>
+            </div>
+
+            <!-- 漫画警告框 -->
+            <div class="comic-warning">
+                <div class="warning-header">
+                    <span class="warning-icon">⚠️</span>
+                    <span class="warning-title">硬核警告</span>
+                    <span class="warning-icon">⚠️</span>
+                </div>
+                <p class="warning-text">本测试全是职场真心话，句句扎心不掺假！建议摸鱼静音测，防止老板看穿你的摆烂本质！</p>
+            </div>
+
+            <!-- 计分规则卡片 -->
+            <div class="comic-card">
+                <div class="card-header">
+                    <span class="comic-tag">📋 计分规则</span>
+                </div>
+                <div class="rule-list">
+                    <div class="rule-item">
+                        <span class="rule-num">①</span>
+                        <span class="rule-text">每题单选：A=1分 B=2分 C=3分 D=4分</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-num">②</span>
+                        <span class="rule-text">总分20-80分，对应6档牛马等级</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-num">③</span>
+                        <span class="rule-text">测完认领你的牛马身份，不许狡辩～</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 牛马等级预览 -->
+            <div class="comic-card level-card">
+                <div class="card-header">
+                    <span class="comic-tag comic-tag-red">🎯 牛马等级预告</span>
+                </div>
+                
+                <div class="level-grid">
+                    <div class="level-box level-box-1">
+                        <span class="level-emoji">🌱</span>
+                        <span class="level-name">萌新牛马</span>
+                        <span class="level-desc">眼里有光</span>
+                    </div>
+                    <div class="level-box level-box-2">
+                        <span class="level-emoji">🐴</span>
+                        <span class="level-name">套犁初体验</span>
+                        <span class="level-desc">戴嚼子中</span>
+                    </div>
+                    <div class="level-box level-box-3">
+                        <span class="level-emoji">🫏</span>
+                        <span class="level-name">核动力驴</span>
+                        <span class="level-desc">自转模式</span>
+                    </div>
+                    <div class="level-box level-box-4">
+                        <span class="level-emoji">🤖</span>
+                        <span class="level-name">赛博牛马</span>
+                        <span class="level-desc">灵魂云端</span>
+                    </div>
+                    <div class="level-box level-box-5">
+                        <span class="level-emoji">💀</span>
+                        <span class="level-name">尸斑牛马</span>
+                        <span class="level-desc">活着一点</span>
+                    </div>
+                    <div class="level-box level-box-6">
+                        <span class="level-emoji">👹</span>
+                        <span class="level-name">牛马精</span>
+                        <span class="level-desc">查无此魂</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 开始按钮 -->
+            <div class="button-section">
+                <button class="comic-btn" onclick="startTest()">
+                    🚀 开始测试
+                </button>
+                <p class="btn-subtitle">认领你的牛马身份</p>
+            </div>
+
+            <!-- 用户统计 -->
+            <div class="stats-box">
+                <p class="stats-text">已有 <span class="stats-num" id="user-count">12,847</span> 头牛马参与测试</p>
+            </div>
+
+            <!-- 底部标语 -->
+            <div class="footer-box">
+                <div class="comic-line"></div>
+                <p class="slogan-text comic-text-bold">上班只是谋生，别拿命硬拼</p>
+                <p class="slogan-text comic-text-shout">摸鱼无罪，摆烂有理！</p>
+                <div class="comic-line-dashed"></div>
+                <p class="footer-note">我们可以拉磨，但不能忘记草原</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试页 -->
+    <div id="test-page" class="page">
+        <div class="container">
+            <!-- 漫画风格头部 -->
+            <div class="comic-header">
+                <div class="back-box" onclick="goBack()">
+                    <span class="back-text">←</span>
+                </div>
+                
+                <div class="progress-box">
+                    <span class="progress-num" id="progress-text">1/20</span>
+                    <div class="comic-progress">
+                        <div class="comic-progress-fill" id="progress-bar" style="width: 5%"></div>
+                    </div>
+                </div>
+                
+                <div class="score-box">
+                    <span class="score-label">题</span>
+                </div>
+            </div>
+
+            <!-- 题目漫画卡片 -->
+            <div class="question-comic-card" id="question-card">
+                <div class="question-header">
+                    <span class="comic-tag comic-tag-blue" id="question-num">Question 1</span>
+                </div>
+                
+                <div class="question-bubble">
+                    <p class="question-text" id="question-text">加载中...</p>
+                </div>
+                
+                <!-- 漫画选项 -->
+                <div class="options-list" id="options-list">
+                    <!-- 选项由JS生成 -->
+                </div>
+            </div>
+
+            <!-- 底部提示 -->
+            <div class="hint-box">
+                <span class="comic-tag">💡 凭直觉选，别犹豫！</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result-page" class="page">
+        <div class="container">
+            <!-- 结果漫画卡片 -->
+            <div class="result-comic-card" id="result-card">
+                <div class="result-badge">
+                    <span class="badge-type" id="result-type">A型</span>
+                </div>
+                
+                <div class="result-emoji-box">
+                    <span class="result-big-emoji" id="result-emoji">🌱</span>
+                </div>
+                
+                <div class="result-name-box">
+                    <span class="result-name" id="result-name">野生萌新牛马</span>
+                </div>
+                
+                <div class="concentration-comic-box">
+                    <span class="concentration-label">班味浓度</span>
+                    <span class="concentration-num" id="concentration">15%</span>
+                </div>
+                
+                <div class="result-tag-box">
+                    <span class="result-tag-text" id="result-tag">刚出栏，眼里有光</span>
+                </div>
+            </div>
+
+            <!-- 诊断报告 -->
+            <div class="comic-detail-card">
+                <div class="detail-section">
+                    <div class="section-title-box">
+                        <span class="comic-tag">📋 诊断报告</span>
+                    </div>
+                    <div class="detail-bubble">
+                        <p class="detail-main" id="result-desc">描述加载中...</p>
+                        <div class="comic-line-short"></div>
+                        <p class="detail-highlight" id="result-detail">详情加载中...</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-title-box">
+                        <span class="comic-tag comic-tag-yellow">💊 解毒建议</span>
+                    </div>
+                    <div class="advice-box">
+                        <p class="advice-text" id="result-advice">建议加载中...</p>
+                    </div>
+                </div>
+
+                <div class="detail-section philosophy-section">
+                    <div class="section-title-box">
+                        <span class="comic-tag comic-tag-green">💭 牛马哲学</span>
+                    </div>
+                    <div class="philosophy-box">
+                        <p class="philosophy-text" id="result-philosophy">哲学加载中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 漫画按钮组 -->
+            <div class="comic-buttons">
+                <button class="comic-btn comic-btn-blue" onclick="retest()">
+                    🔄 再测一次
+                </button>
+                
+                <button class="comic-btn comic-btn-yellow" onclick="shareResult()">
+                    📤 分享给工友
+                </button>
+            </div>
+
+            <!-- 底部漫画标语 -->
+            <div class="comic-footer">
+                <div class="footer-bubble">
+                    <p class="footer-line">上班只是谋生，别拿命硬拼</p>
+                    <p class="footer-shout">摸鱼无罪，摆烂有理！</p>
+                </div>
+                <p class="footer-note">我们可以拉磨，但不能忘记草原 🌾</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
